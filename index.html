@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>External Bot Controller</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #23272a; color: white; text-align: center; padding: 50px; }
+        .panel { background: #2c2f33; padding: 30px; border-radius: 10px; display: inline-block; width: 350px; }
+        input, textarea, button { width: 100%; padding: 10px; margin-top: 10px; border-radius: 5px; box-sizing: border-box; }
+        button { background: #5865F2; color: white; border: none; font-weight: bold; cursor: pointer; }
+        button:hover { background: #4752C4; }
+    </style>
+</head>
+<body>
+
+<div class="panel">
+    <h2>Website Bot Control</h2>
+    
+    <label>Bot Server IP / URL:</label>
+    <input type="text" id="botUrl" placeholder="http://your-bot-ip:8080/control">
+
+    <label>Target Channel ID:</label>
+    <input type="text" id="channelId" placeholder="123456789012345">
+
+    <label>Message:</label>
+    <textarea id="messageContent" placeholder="Type a message..."></textarea>
+
+    <button onclick="sendControlCommand()">Send From Website</button>
+</div>
+
+<script>
+async def sendControlCommand() {
+    const botUrl = document.getElementById('botUrl').value;
+    const channelId = document.getElementById('channelId').value;
+    const content = document.getElementById('messageContent').value;
+
+    const response = await fetch(botUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            secret: "Guidevrkey0317",
+            action: "send_message",
+            channel_id: channelId,
+            content: content
+        })
+    });
+
+    const result = await response.json();
+    alert("Server Response: " + result.status);
+}
+</script>
+
+</body>
+</html>
